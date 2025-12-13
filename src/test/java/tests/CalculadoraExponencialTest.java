@@ -11,34 +11,34 @@ public class CalculadoraExponencialTest {
 
     @Before
     public void setup() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
+        WebDriverManager.chromedriver().setup(); //preparação e configuração do driver do navegador
+        driver = new ChromeDriver(); //inicializa uma nova instância do navegador Google Chrome
+        driver.manage().window().maximize(); //redimensiona a janela do navegador para ocupar a tela inteira.
     }
 
     public String calcularExponencial(String base, String expoente) throws InterruptedException {
-        // 1. Acessar página
+        // Acessando a página co a url
         driver.get("https://www.calculadoraonline.com.br/basica");
 
-        // 2. Clicar no botão x^n
+        // acionado o botão x^n pelo id da div
         WebElement botaoExponencial = driver.findElement(By.id("b31"));
         botaoExponencial.click();
 
-        // 3. Digitar base (x)
+        // digitando o valor base (x)
         WebElement inputBase = driver.findElement(By.id("cx31_0"));
-        inputBase.clear();
+        inputBase.clear(); // limpa se houver um texto pré-existente
         inputBase.sendKeys(base);
 
-        // 4. Digitar expoente (n)
+        // digitando o valor expoente (n)
         WebElement inputExpoente = driver.findElement(By.id("cx31_1"));
-        inputExpoente.clear();
+        inputExpoente.clear(); // limpa se houver um texto pré-existente
         inputExpoente.sendKeys(expoente);
 
-        // 5. Clicar em calcular - usando class
+        // acionando o botão calcular (=)
         WebElement btnCalcular = driver.findElement(By.cssSelector("button.uk-button.uk-button-default"));
         btnCalcular.click();
 
-        // 6. Capturar resultado via getAttribute("value")
+        // pegando o resultado
         WebElement inputResultado = driver.findElement(By.id("TIExp"));
         return inputResultado.getAttribute("value");
     }
@@ -50,11 +50,25 @@ public class CalculadoraExponencialTest {
         Assert.assertEquals(esperado, resultado);
     }
     @Test
-    public void testeBase5Expoente0() throws InterruptedException {
+    public void testeBase7Expoente0() throws InterruptedException {
         String esperado = "1";
-        String resultado = calcularExponencial("5", "0");
+        String resultado = calcularExponencial("7", "0");
         Assert.assertEquals(esperado, resultado);
     }
+    @Test
+    public void testeBase0Expoente5() throws InterruptedException {
+        String esperado = "0";
+        String resultado = calcularExponencial("0", "5");
+        Assert.assertEquals(esperado, resultado);
+    }
+    @Test
+    public void testeBaseNegativa2Expoente3() throws InterruptedException {
+        String esperado = "-8";
+        String resultado = calcularExponencial("-2", "3");
+        Assert.assertEquals(esperado, resultado);
+    }
+
+
 
     @After
     public void teardown() {
